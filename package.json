@@ -1,0 +1,93 @@
+{
+  "name": "markdown-blueprint",
+  "displayName": "Markdown Blueprint Preview",
+  "description": "蓝图纸感 Markdown 预览：markdown-it + highlight.js + KaTeX + Mermaid 全部在 Webview 内浏览器端渲染。",
+  "version": "0.1.8",
+  "publisher": "liutao365",
+  "license": "Apache-2.0",
+  "icon": "media/icon.png",
+  "engines": {
+    "vscode": "^1.80.0"
+  },
+  "categories": [
+    "Other",
+    "Visualization"
+  ],
+  "keywords": [
+    "markdown",
+    "preview",
+    "markdown-it",
+    "katex",
+    "mermaid",
+    "highlight.js",
+    "pdf"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:markdown"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "markdownBlueprint.openPreview",
+        "title": "在编辑器打开蓝图预览",
+        "category": "Markdown Blueprint",
+        "icon": "$(preview)"
+      },
+      {
+        "command": "markdownBlueprint.openPreviewToSide",
+        "title": "在侧边打开蓝图预览",
+        "category": "Markdown Blueprint",
+        "icon": "$(open-preview)"
+      },
+      {
+        "command": "markdownBlueprint.openInBrowser",
+        "title": "在浏览器打开（打印 / 导出 PDF）",
+        "category": "Markdown Blueprint"
+      }
+    ],
+    "keybindings": [
+      {
+        "command": "markdownBlueprint.openPreview",
+        "key": "ctrl+shift+v",
+        "mac": "cmd+shift+v",
+        "when": "editorLangId == markdown"
+      },
+      {
+        "command": "markdownBlueprint.openPreviewToSide",
+        "key": "ctrl+k v",
+        "mac": "cmd+k v",
+        "when": "editorLangId == markdown"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "markdownBlueprint.openPreviewToSide",
+          "when": "editorLangId == markdown",
+          "group": "navigation@100"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "markdownBlueprint.openPreviewToSide",
+          "when": "resourceLangId == markdown",
+          "group": "navigation"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "markdownBlueprint.openPreview",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "markdownBlueprint.openPreviewToSide",
+          "when": "editorLangId == markdown"
+        }
+      ]
+    }
+  },
+  "scripts": {
+    "package": "vsce package"
+  }
+}
