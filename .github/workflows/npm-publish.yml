@@ -24,7 +24,3 @@ jobs:
       - name: Publish to VS Marketplace (OIDC)
         run: npx --yes @vscode/vsce@latest publish --packagePath markdown-blueprint.vsix --oidc
 
-      - name: Publish to Open VSX
-        run: npx --yes ovsx@latest publish markdown-blueprint.vsix -p "$OVSX_PAT"
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
