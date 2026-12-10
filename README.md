@@ -55,9 +55,9 @@ npx @vscode/vsce package
 
 ## 发布到扩展市场
 
-扩展是标准的 VS Code 扩展（`package.json` + `main`），可以发布，但**两个市场相互独立**：
+扩展是标准的 VS Code 扩展（`package.json` + `main`），目前只发布到微软 Visual Studio Marketplace。
 
-### 1. 微软 Visual Studio Marketplace（VS Code 官方市场）
+### 微软 Visual Studio Marketplace（VS Code 官方市场）
 
 1. 在 https://dev.azure.com 创建组织，生成 Personal Access Token（scope 选 `Marketplace → Manage`）。
 2. 在 https://marketplace.visualstudio.com/manage 创建 publisher（`package.json` 里的 `publisher` 必须与之一致，当前为 `liutao365`）。
@@ -68,20 +68,11 @@ npx @vscode/vsce login liutao365  # 粘贴 PAT
 npx @vscode/vsce publish
 ```
 
-### 2. Open VSX（Trae / VSCodium / Theia 使用的源）
-
-Trae CN 的扩展市场指向 Open VSX，只发微软市场在 Trae 里搜不到。
-
-1. 用 GitHub 账号登录 https://open-vsx.org，在用户设置页生成 token。
-2. 先在 Open VSX 创建同名 namespace（`liutao365`），再执行：
-
-```bash
-npx ovsx publish markdown-blueprint-preview-0.1.9.vsix -p <token>
-```
+GitHub Actions 里用 `vsce publish --oidc`（无需 PAT，需在 publisher 上配置 trusted publishing），见 `.github/workflows/npm-publish.yml`。
 
 ### 发布前需要改的地方
 
-- `publisher` 换成你自己的 publisher / namespace
+- `publisher` 换成你自己的 publisher
 - 版本号按 semver 递增
 - 建议补充 `repository`、`homepage` 字段（vsce 会给出警告）
 

@@ -1,6 +1,6 @@
 {
   "name": "markdown-blueprint-preview",
-  "displayName": "Markdown Blueprint Preview",
+  "displayName": "Markdown Webpreview",
   "description": "蓝图纸感 Markdown 预览：markdown-it + highlight.js + KaTeX + Mermaid 全部在 Webview 内浏览器端渲染。",
   "version": "0.1.9",
   "publisher": "liutao365",
