@@ -49,7 +49,7 @@ cd tools/markdown-blueprint
 npx @vscode/vsce package
 ```
 
-产物为 `markdown-blueprint-0.1.0.vsix`，可在 VS Code / Trae 的「扩展 → … → 从 VSIX 安装」中安装。
+产物为 `markdown-blueprint-preview-0.1.9.vsix`，可在 VS Code / Trae 的「扩展 → … → 从 VSIX 安装」中安装。
 
 调试：在 VS Code / Trae 中打开本目录，按 `F5` 启动扩展开发宿主窗口，然后打开任意 `.md` 文件。
 
@@ -76,7 +76,7 @@ Trae CN 的扩展市场指向 Open VSX，只发微软市场在 Trae 里搜不到
 2. 先在 Open VSX 创建同名 namespace（`liutao365`），再执行：
 
 ```bash
-npx ovsx publish markdown-blueprint-0.1.7.vsix -p <token>
+npx ovsx publish markdown-blueprint-preview-0.1.9.vsix -p <token>
 ```
 
 ### 发布前需要改的地方
