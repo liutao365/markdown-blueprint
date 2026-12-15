@@ -5,6 +5,14 @@ on:
     types: [created]
   workflow_dispatch:
 
+env:
+  # 两个市场的扩展 ID 不同：
+  #   VS Marketplace: liutao365.markdown-blueprint-preview（历史 ID，发布后不可更改）
+  #   Open VSX:       liutao365.markdown-blueprint
+  # 扩展 ID 由 package.json 的 name 决定，因此按目标市场打包两次，仅改写 name。
+  MARKETPLACE_NAME: markdown-blueprint-preview
+  OPEN_VSX_NAME: markdown-blueprint
+
 jobs:
   publish:
     runs-on: ubuntu-latest
@@ -18,10 +26,18 @@ jobs:
         with:
           node-version: 20
 
-      - name: Package VSIX
-        run: npx --yes @vscode/vsce@latest package --no-dependencies -o markdown-blueprint.vsix
+      - name: Package for VS Marketplace
+        run: |
+          npm pkg set name="$MARKETPLACE_NAME"
+          npx --yes @vscode/vsce@latest package --no-dependencies --allow-missing-repository -o marketplace.vsix
+
+      - name: Package for Open VSX
+        run: |
+          npm pkg set name="$OPEN_VSX_NAME"
+          npx --yes @vscode/vsce@latest package --no-dependencies --allow-missing-repository -o openvsx.vsix
 
       - name: Publish to VS Marketplace (OIDC)
-        run: npx --yes @vscode/vsce@latest publish --packagePath markdown-blueprint.vsix --oidc
+        run: npx --yes @vscode/vsce@latest publish --packagePath marketplace.vsix --oidc
 
-      - run: npx ovsx publish --trusted-publishing
+      - name: Publish to Open VSX (trusted publishing)
+        run: npx --yes ovsx@latest publish -i openvsx.vsix --trusted-publishing
