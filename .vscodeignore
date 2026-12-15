@@ -1,0 +1,5 @@
+node_modules/
+*.vsix
+tools/
+template.json.bak
+.DS_Store
