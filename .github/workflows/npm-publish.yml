@@ -24,3 +24,7 @@ jobs:
       - name: Publish to VS Marketplace (OIDC)
         run: npx --yes @vscode/vsce@latest publish --packagePath markdown-blueprint.vsix --oidc
 
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+      - run: npm ci
+      - run: npx ovsx publish --trusted-publishing
